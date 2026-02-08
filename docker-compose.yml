@@ -1,0 +1,57 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: urlshort
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+
+# services:
+#   backend:
+#     build: ./backend
+#     restart: always
+#     env_file:
+#       - backend/.env
+#     depends_on:
+#       - postgres
+#       - redis
+
+#   postgres:
+#     image: postgres:15
+#     restart: always
+#     environment:
+#       POSTGRES_DB: urlshort
+#       POSTGRES_USER: urlshort_app
+#       POSTGRES_PASSWORD: hanTZ123saiTMA1997$
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
+#   redis:
+#     image: redis:7
+#     restart: always
+#     command: redis-server --requirepass hanTZ123saiTMA1997$
+
+# volumes:
+#   postgres_data:

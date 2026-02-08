@@ -1,0 +1,9 @@
+fastapi[standard]==0.128.2
+uvicorn[standard]==0.40.0
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+redis==5.0.1
+python-dotenv==1.0.1
+
+# for migrations
+alembic==1.13.1 
